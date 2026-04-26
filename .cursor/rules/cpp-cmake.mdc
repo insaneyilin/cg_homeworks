@@ -8,7 +8,9 @@ alwaysApply: false
 
 - **Format**: Google style; align with root **`.pre-commit-config.yaml`** (`clang-format --style=Google`). Use **`framework_2d/.clang-format`** in that subproject.
 - **`framework_2d` API**: Namespace **`framework2d`**; headers in **`include/`** (`#include "image.hpp"` etc.); **`src/`** mirrors basenames.
+- **`framework_2d/assignments/`**: Per-homework trees (`assignments/<NN>_<short_name>/`) with their own `.cpp`/`.hpp` and a **separate executable** in `CMakeLists.txt` (see **`minidraw_01`**). Assignment code uses its **own namespace**; only link/include the `framework2d` library—avoid growing `include/` for one-off homework unless the piece is intentionally promoted to the framework.
 - **`framework_3d` API**: Namespace **`framework3d`**; keep app/camera/mesh/shader interfaces small and coursework-friendly.
+- **`framework_3d/assignments/`** (optional): Same pattern as 2D—per-assignment directory + `add_executable` in `framework_3d/CMakeLists.txt`, course namespace separate from **`framework3d`**.
 - **macOS OpenGL**: Use **`GL_SILENCE_DEPRECATION`** where appropriate before GL headers on Apple platforms.
 - **GLSL (`framework_3d`, macOS)**: Use `#version 150` for compatibility; avoid `layout(location=...)` and bind attributes via `glBindAttribLocation(...)` before linking when targeting Apple OpenGL drivers.
 - **Third party (`framework_2d`)**: `stb_*` and local **`ImGuiFileDialog/ImGuiFileDialogConfig.h`** live under `framework_2d/third_party/`; **imgui**, **igfd**, and **glfw** are **git submodules**—avoid edits unless upgrading; bump submodule pointers from the repo root.

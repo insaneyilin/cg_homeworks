@@ -8,6 +8,37 @@ This document orients coding agents and humans working on this repository.
 - Primary maintained scaffold here: **`framework_2d/`** — a small **2D image + Dear ImGui** framework (C++20, CMake, GLFW, OpenGL 3.3 Core). See [`framework_2d/README.md`](framework_2d/README.md) for build/run and layout.
 - **`framework_3d/`** — a minimal **3D** GLFW + OpenGL 3.3 Core + ImGui + GLM stack (macOS-first); third-party code is **git submodules** under `framework_3d/third_party/`. See [`framework_3d/README.md`](framework_3d/README.md).
 - **`USTC_CG_25/`** may be present as upstream coursework reference; the root [`.gitignore`](.gitignore) can exclude it from this clone. Prefer evolving **`framework_2d`** for new work unless the task explicitly targets the USTC tree.
+- **`homeworks/`** holds **human-facing assignment specs and reports** (Markdown). **`framework_2d/assignments/`** (and optionally **`framework_3d/assignments/`**) holds **graded implementation code** that reuses the frameworks—see [Homework layout](#homework-layout) below.
+
+## Homework layout
+
+Use this split for new homework unless the user specifies otherwise:
+
+| Role | Location | Notes |
+|------|----------|--------|
+| **Requirements / handout text** | `homeworks/<NN>_<short_name>/README.md` | What to build, rubric-style bullets; language can match the course (e.g. Chinese). See [Homework spec documents](#homework-spec-documents-handout-readme) below. |
+| **Written report** | `homeworks/<NN>_<short_name>/report.md` | Design, key implementation, screenshots (paths or `figures/`), reflection. |
+| **Code + app entry** | `framework_2d/assignments/<NN>_<short_name>/` for **2D / ImGui** work | Subclass `framework2d::App`, use ImGui / `Image` as needed; **do not** put one-off homework headers under `framework_2d/include/` unless promoting a reusable library API. |
+| **3D variant** | `framework_3d/assignments/<NN>_<short_name>/` | Same idea: link `framework3d` (or the subproject’s library target), keep course logic out of `framework3d` public headers unless shared. |
+
+**CMake**: add an **`add_executable(<target>)`** in the relevant framework’s `CMakeLists.txt`, list sources under `assignments/...`, `target_link_libraries(... PRIVATE framework2d)` (or `framework3d`), and set `target_include_directories(... PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/assignments/<NN>_<short_name>)` so includes like `"shape.hpp"` resolve next to the assignment sources.
+
+**Namespaces**: keep **`framework2d` / `framework3d`** for the scaffolds; use a **dedicated namespace** for assignment-only code (e.g. `minidraw`) so course code stays grep-friendly and merge-safe.
+
+### Homework spec documents (handout README)
+
+- **Self-contained**: State goals, deliverables, and grading-style bullets so a reader does not need an external course tree. Link **only** paths and docs that live in **this** repository (e.g. [`AGENTS.md`](AGENTS.md), [`framework_2d/README.md`](framework_2d/README.md), sibling `homeworks/...`, `framework_*d/assignments/...`).
+- **No `USTC_CG_25/` handout dependencies**: Do **not** link to, require, or assume access to files under **`USTC_CG_25/`** inside homework requirement READMEs—clones may omit that directory per [`.gitignore`](.gitignore). If material originated elsewhere, paraphrase or restate requirements here; optional upstream reading stays outside the spec file.
+- **Consistent pattern** (recommended): short overview; table mapping **spec / report / code** paths; bullets for CMake target, dedicated assignment namespace, English comments/logs in framework code (see [C++ and CMake conventions](#c-and-cmake-conventions)); deliverables and self-check rubric.
+
+**Reference**: [`homeworks/01_minidraw/README.md`](homeworks/01_minidraw/README.md) + [`framework_2d/assignments/01_minidraw/`](framework_2d/assignments/01_minidraw/) + target **`minidraw_01`** in [`framework_2d/CMakeLists.txt`](framework_2d/CMakeLists.txt).
+
+## Coursework vs Framework3D (node graphs)
+
+- **`USTC_CG_25/`** and upstream **Framework3D** often integrate homework via **geometry/render node graphs** and USD (`stage.usdc`, `nodes/`). This clone may omit or ignore that tree; agents should **not assume** Framework3D is built or used.
+- **Preferred workflow here**: implement **core algorithms only** (solvers, mesh operators, physics steps) in plain C++ under **`framework_3d/`** (or **`framework_2d/`** for image work)—**no node editor, no node runtime, no USD** unless the user explicitly asks for them.
+- **Rendering / data**: keep a **CPU-side mesh or buffer representation** where the math lives; upload to **`framework3d::Mesh`** (or extend it) for display. Extend GPU paths only when needed (e.g. UVs for parameterization).
+- **Official USTC submission**: if the user still submits to the course system, the published hand-ins may require Framework3D artifacts; that is **outside** this repo’s defaults—confirm with course staff when relevant.
 
 ## Environment defaults
 

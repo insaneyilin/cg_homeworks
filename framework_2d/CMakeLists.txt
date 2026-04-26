@@ -109,3 +109,39 @@ endif()
 
 add_executable(demo examples/demo.cpp)
 target_link_libraries(demo PRIVATE framework2d)
+
+add_executable(
+  minidraw_01
+  assignments/01_minidraw/main.cpp
+  assignments/01_minidraw/minidraw_app.cpp
+  assignments/01_minidraw/shapes.cpp
+)
+target_include_directories(
+  minidraw_01 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/assignments/01_minidraw
+)
+target_link_libraries(minidraw_01 PRIVATE framework2d)
+
+find_package(OpenCV REQUIRED COMPONENTS core imgproc)
+
+set(IMAGE_WARPING_02_DIR
+    ${CMAKE_CURRENT_SOURCE_DIR}/assignments/02_image_warping)
+add_executable(
+  image_warping_02
+  ${IMAGE_WARPING_02_DIR}/main.cpp
+  ${IMAGE_WARPING_02_DIR}/app/warp_app.cpp
+  ${IMAGE_WARPING_02_DIR}/core/dense_solve.cpp
+  ${IMAGE_WARPING_02_DIR}/warpers/idw_warper.cpp
+  ${IMAGE_WARPING_02_DIR}/warpers/rbf_warper.cpp
+  ${IMAGE_WARPING_02_DIR}/raster/image_sampler.cpp
+  ${IMAGE_WARPING_02_DIR}/raster/scanline_raster.cpp
+  ${IMAGE_WARPING_02_DIR}/mesh/mesh_warp.cpp
+  ${IMAGE_WARPING_02_DIR}/cage/generalized_barycentric.cpp
+  ${IMAGE_WARPING_02_DIR}/opencv/triangulation_opencv.cpp
+  ${IMAGE_WARPING_02_DIR}/opencv/opencv_backend.cpp)
+target_include_directories(
+  image_warping_02
+  PRIVATE ${IMAGE_WARPING_02_DIR} ${IMAGE_WARPING_02_DIR}/app
+          ${IMAGE_WARPING_02_DIR}/core ${IMAGE_WARPING_02_DIR}/warpers
+          ${IMAGE_WARPING_02_DIR}/raster ${IMAGE_WARPING_02_DIR}/mesh
+          ${IMAGE_WARPING_02_DIR}/cage ${IMAGE_WARPING_02_DIR}/opencv)
+target_link_libraries(image_warping_02 PRIVATE framework2d ${OpenCV_LIBS})
