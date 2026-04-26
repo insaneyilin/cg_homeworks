@@ -1,0 +1,18 @@
+[submodule "framework_2d/third_party/imgui"]
+	path = framework_2d/third_party/imgui
+	url = https://github.com/ocornut/imgui.git
+[submodule "framework_2d/third_party/glfw"]
+	path = framework_2d/third_party/glfw
+	url = https://github.com/glfw/glfw.git
+[submodule "framework_2d/third_party/igfd"]
+	path = framework_2d/third_party/igfd
+	url = https://github.com/aiekick/ImGuiFileDialog.git
+[submodule "framework_3d/third_party/imgui"]
+	path = framework_3d/third_party/imgui
+	url = https://github.com/ocornut/imgui.git
+[submodule "framework_3d/third_party/glfw"]
+	path = framework_3d/third_party/glfw
+	url = https://github.com/glfw/glfw.git
+[submodule "framework_3d/third_party/glm"]
+	path = framework_3d/third_party/glm
+	url = https://github.com/g-truc/glm.git

@@ -1,0 +1,17 @@
+---
+description: C/C++ and CMake conventions (Google style, framework_2d / framework_3d)
+globs: framework_2d/**/*,framework_3d/**/*
+alwaysApply: false
+---
+
+# C++ / CMake (`framework_2d`, `framework_3d`, matching patterns)
+
+- **Format**: Google style; align with root **`.pre-commit-config.yaml`** (`clang-format --style=Google`). Use **`framework_2d/.clang-format`** in that subproject.
+- **`framework_2d` API**: Namespace **`framework2d`**; headers in **`include/`** (`#include "image.hpp"` etc.); **`src/`** mirrors basenames.
+- **`framework_3d` API**: Namespace **`framework3d`**; keep app/camera/mesh/shader interfaces small and coursework-friendly.
+- **macOS OpenGL**: Use **`GL_SILENCE_DEPRECATION`** where appropriate before GL headers on Apple platforms.
+- **GLSL (`framework_3d`, macOS)**: Use `#version 150` for compatibility; avoid `layout(location=...)` and bind attributes via `glBindAttribLocation(...)` before linking when targeting Apple OpenGL drivers.
+- **Third party (`framework_2d`)**: `stb_*` and local **`ImGuiFileDialog/ImGuiFileDialogConfig.h`** live under `framework_2d/third_party/`; **imgui**, **igfd**, and **glfw** are **git submodules**—avoid edits unless upgrading; bump submodule pointers from the repo root.
+- **Third party (`framework_3d`)**: **imgui**, **glfw**, and **glm** are **git submodules** under `framework_3d/third_party/` (same pattern as `framework_2d`; no FetchContent).
+- **CMake**: Require C++20 where set; prefer system **glfw3** when found; do not assume GLAD—follow existing OpenGL includes.
+- **Migration hygiene**: If dependency management is changed (FetchContent <-> submodule), clean/recreate `build/` before validating compiler/runtime behavior.

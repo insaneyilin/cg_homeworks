@@ -1,0 +1,16 @@
+# Upstream coursework reference (optional in this clone)
+USTC_CG_25/
+
+# CMake / local build trees
+**/build/
+**/_deps/
+
+# macOS
+.DS_Store
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

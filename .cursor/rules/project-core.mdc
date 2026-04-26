@@ -1,0 +1,15 @@
+---
+description: Core repo expectations for all AI sessions in cg_homeworks
+alwaysApply: true
+---
+
+# Core (cg_homeworks)
+
+- **Execute**: Run shell/build commands to verify changes; retry or diagnose before giving up; prefer workspace **absolute paths** in tool args.
+- **Scope**: Minimal, task-focused diffs; no drive-by refactors or unrelated files; do not add README/docs unless the user asks.
+- **Coursework layout**: Prefer **`framework_2d/`** for new 2D/ImGui/image work and **`framework_3d/`** for minimal 3D (GLFW + GL + ImGui + GLM); `USTC_CG_25` may be ignored in this clone—check `.gitignore`.
+- **User language**: Reply in the language the user uses; **code comments/logs** in `framework_2d` / `framework_3d` stay **English**.
+- **Artifacts**: Do not commit `build/`, `_deps/`, or other generated output.
+
+- **Dependencies**: Prefer git submodules under each framework's `third_party/`; avoid reintroducing FetchContent for existing managed deps unless explicitly requested.
+- **Build hygiene**: After dependency-mode changes (FetchContent/submodule), clear old build directories and run fresh CMake configure before concluding.

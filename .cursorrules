@@ -1,0 +1,5 @@
+# cg_homeworks — Cursor (legacy entrypoint)
+
+Prefer **AGENTS.md** (repo root) and **`.cursor/rules/*.mdc`** for full guidance.
+
+Quick ref: execute builds to verify; English comments/logs in `framework_2d`/`framework_3d`; Google `clang-format`; namespaces `framework2d`/`framework3d`; third-party deps via git submodules; on macOS GLSL 150 avoid `layout(location=...)` and bind attribs in C++; minimal diffs.
