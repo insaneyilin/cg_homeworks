@@ -169,3 +169,12 @@ target_include_directories(
   PRIVATE ${POISSON_03_DIR} ${POISSON_03_DIR}/app ${POISSON_03_DIR}/core
 )
 target_link_libraries(poisson_edit_03 PRIVATE framework2d Eigen3::Eigen)
+
+set(BEZIER_04_DIR ${CMAKE_CURRENT_SOURCE_DIR}/assignments/04_beizer_curve)
+add_executable(
+  bezier_curve_04
+  ${BEZIER_04_DIR}/main.cpp
+  ${BEZIER_04_DIR}/bezier_app.cpp
+)
+target_include_directories(bezier_curve_04 PRIVATE ${BEZIER_04_DIR})
+target_link_libraries(bezier_curve_04 PRIVATE framework2d)

@@ -21,8 +21,10 @@ endif()
 if(APPLE)
   list(APPEND CMAKE_PREFIX_PATH
        "/opt/homebrew"
+       "/opt/homebrew/opt/eigen"
        "/opt/homebrew/opt/glfw"
        "/usr/local"
+       "/usr/local/opt/eigen"
        "/usr/local/opt/glfw")
 endif()
 
@@ -84,6 +86,11 @@ target_include_directories(
 )
 target_link_libraries(framework3d PUBLIC imgui_lib glfw glm::glm)
 
+find_package(Eigen3 QUIET)
+if(NOT Eigen3_FOUND)
+  message(FATAL_ERROR "Eigen3 not found. Please install with: brew install eigen")
+endif()
+
 # OpenGL 3.3 Core entry points via Apple's gl3.h (see include/gl_headers.hpp).
 if(NOT APPLE)
   message(FATAL_ERROR "framework_3d targets macOS (OpenGL 3.3 Core + Apple Silicon).")
@@ -98,3 +105,57 @@ endif()
 
 add_executable(demo_3d examples/demo_3d.cpp)
 target_link_libraries(demo_3d PRIVATE framework3d)
+
+add_executable(
+  minimal_surface_05
+  assignments/05_minimal_surfaces/main.cpp
+  assignments/05_minimal_surfaces/app/minimal_surface_app.cpp
+  assignments/05_minimal_surfaces/core/mesh_io.cpp
+  assignments/05_minimal_surfaces/core/topology.cpp
+  assignments/05_minimal_surfaces/core/minimal_surface_solver.cpp
+  assignments/05_minimal_surfaces/core/normal_util.cpp
+)
+target_include_directories(
+  minimal_surface_05 PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/05_minimal_surfaces
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/05_minimal_surfaces/app
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/05_minimal_surfaces/core
+)
+target_link_libraries(minimal_surface_05 PRIVATE framework3d Eigen3::Eigen)
+
+add_executable(
+  surface_parameterization_06
+  assignments/06_surface_parameterization/main.cpp
+  assignments/06_surface_parameterization/app/surface_parameterization_app.cpp
+  assignments/06_surface_parameterization/core/mesh_io.cpp
+  assignments/06_surface_parameterization/core/topology.cpp
+  assignments/06_surface_parameterization/core/normal_util.cpp
+  assignments/06_surface_parameterization/core/texture_bmp.cpp
+  assignments/06_surface_parameterization/core/parameterization_solver.cpp
+)
+target_include_directories(
+  surface_parameterization_06 PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/06_surface_parameterization
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/06_surface_parameterization/app
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/06_surface_parameterization/core
+)
+target_link_libraries(surface_parameterization_06 PRIVATE framework3d Eigen3::Eigen)
+
+add_executable(
+  laplacian_editing_07
+  assignments/07_laplacian_editing/main.cpp
+  assignments/07_laplacian_editing/app/laplacian_editing_app.cpp
+  assignments/07_laplacian_editing/core/mesh_io.cpp
+  assignments/07_laplacian_editing/core/topology.cpp
+  assignments/07_laplacian_editing/core/normal_util.cpp
+  assignments/07_laplacian_editing/core/selection.cpp
+  assignments/07_laplacian_editing/core/picking.cpp
+  assignments/07_laplacian_editing/core/laplacian_solver.cpp
+)
+target_include_directories(
+  laplacian_editing_07 PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/07_laplacian_editing
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/07_laplacian_editing/app
+  ${CMAKE_CURRENT_SOURCE_DIR}/assignments/07_laplacian_editing/core
+)
+target_link_libraries(laplacian_editing_07 PRIVATE framework3d Eigen3::Eigen)

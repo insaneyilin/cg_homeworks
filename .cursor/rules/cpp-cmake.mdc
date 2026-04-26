@@ -17,3 +17,7 @@ alwaysApply: false
 - **Third party (`framework_3d`)**: **imgui**, **glfw**, and **glm** are **git submodules** under `framework_3d/third_party/` (same pattern as `framework_2d`; no FetchContent).
 - **CMake**: Require C++20 where set; prefer system **glfw3** when found; do not assume GLAD—follow existing OpenGL includes.
 - **Migration hygiene**: If dependency management is changed (FetchContent <-> submodule), clean/recreate `build/` before validating compiler/runtime behavior.
+- **Sparse geometry solvers (`framework_3d/assignments`)**: When solving Laplacian/harmonic systems, guard against invalid setup (`boundary_vertices.empty()`), check solve outputs for finite values before mesh upload, and keep the previous render mesh on failure with a clear UI/log status.
+- **Mesh-viewer camera UX (`framework_3d`)**: For interactive assignment viewers, prefer orbit + pan + zoom controls and auto-focus after mesh-changing operations (load/solve/reset) using mesh AABB center/radius.
+- **Surface visibility (`framework_3d` assignments)**: If the task is geometry inspection rather than closed solid rendering, avoid single-sided disappearance by using two-sided shading and/or temporarily disabling face culling in that assignment render pass.
+- **Benchmark/report parity**: If an app has benchmark mode and the report includes numeric timings, keep default dataset path, benchmark command, and reported metrics aligned after dataset switches.

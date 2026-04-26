@@ -1,9 +1,9 @@
-# Upstream coursework reference (optional in this clone)
-USTC_CG_25/
-
 # CMake / local build trees
 **/build/
 **/_deps/
+cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
 
 # macOS
 .DS_Store
@@ -14,3 +14,6 @@ USTC_CG_25/
 *.swp
 *.swo
 *~
+
+# Runtime / local app state
+**/imgui.ini

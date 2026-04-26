@@ -1,6 +1,6 @@
 # framework_2d
 
-在 **macOS（含 Apple Silicon）** 上可用的轻量级 **2D 图像处理 + 可视化** 脚手架：CPU 端 `Image`、GPU 纹理视图 `ImageView`，以及基于 **GLFW + Dear ImGui + OpenGL 3.3 Core** 的 `App` 主循环。设计参考 `USTC_CG_25/Framework2D`，但更薄、依赖更清晰。公开 C++ API 位于命名空间 **`framework2d`**，头文件在仓库的 **`include/`** 根目录（如 `image.hpp`）。
+在 **macOS（含 Apple Silicon）** 上可用的轻量级 **2D 图像处理 + 可视化** 脚手架：CPU 端 `Image`、GPU 纹理视图 `ImageView`，以及基于 **GLFW + Dear ImGui + OpenGL 3.3 Core** 的 `App` 主循环。设计目标是保持轻量、依赖清晰。公开 C++ API 位于命名空间 **`framework2d`**，头文件在仓库的 **`include/`** 根目录（如 `image.hpp`）。
 
 ## 功能概览
 
@@ -98,7 +98,7 @@ CMake 目标 **`framework2d`** 使用 `PUBLIC` 导出 `include/`，因此一般�
 
 仓库根目录的 [`.pre-commit-config.yaml`](../.pre-commit-config.yaml) 中对 C/C++ 使用 **Google 风格** 的 `clang-format`（`--style=Google`）。本目录下的 [`.clang-format`](.clang-format) 与之对齐，可在提交前对 `include/`、`src/`、`examples/` 运行格式化。
 
-## 与 USTC Framework2D 的关系
+## 设计取舍
 
 - **相似**：图像 + ImGui 预览、作业向「窗口 + 一帧一更新」结构。
 - **更简**：无 GLAD；纹理侧直接使用平台 OpenGL 头；GLFW 优先用系统包，否则用子模块 GLFW；ImGui / ImGuiFileDialog 由 **git submodule** 管理；核心 API 收敛为 `Image` / `ImageView` / `App` 三个类型。

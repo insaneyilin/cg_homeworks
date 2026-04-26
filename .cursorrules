@@ -4,10 +4,10 @@ Prefer **AGENTS.md** (repo root) and **`.cursor/rules/*.mdc`** for full guidance
 
 Quick ref: execute builds to verify; English comments/logs in `framework_2d`/`framework_3d`; Google `clang-format`; namespaces `framework2d`/`framework3d`; third-party deps via git submodules; on macOS GLSL 150 avoid `layout(location=...)` and bind attribs in C++; minimal diffs.
 
-Coursework in this repo: prefer **core C++ algorithms** under `framework_3d` / `framework_2d`; **do not** add Framework3D-style **node graphs / USD / node runtimes** unless the user asks. `USTC_CG_25` is reference-only when present.
+Coursework in this repo: prefer **core C++ algorithms** under `framework_3d` / `framework_2d`; **do not** add Framework3D-style **node graphs / USD / node runtimes** unless the user asks.
 
 Homework default: **spec** `homeworks/<NN>_<name>/README.md`, **report** `homeworks/<NN>_<name>/report.md`, **code** `framework_2d/assignments/<NN>_<name>/` (or `framework_3d/assignments/...`), **CMake** `add_executable` in that framework—see **AGENTS.md** “Homework layout”. Larger assignments may use **subfolders** (`app/`, `core/`, …) with **multiple** `target_include_directories` roots so `#include "foo.hpp"` stays basename-only; add **`assignments/<NN>_<name>/README.md`** for a module map and link it from the handout table when useful (`02_image_warping` pattern).
 
-Homework **README** specs: self-contained, in-repo links only—**no `USTC_CG_25/`** references in `homeworks/**/README.md` (see **AGENTS.md** “Homework spec documents (handout README)”).
+Homework **README** specs: self-contained, in-repo links only—do not reference external course directories in `homeworks/**/README.md` (see **AGENTS.md** “Homework spec documents (handout README)”).
 
 **ImGui**: shared drag state across sibling `BeginChild` regions must not each remap mouse with a different rect origin in the same frame—see **AGENTS.md** “Agent workflow expectations”.

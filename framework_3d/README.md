@@ -1,6 +1,6 @@
 # framework_3d
 
-面向 **macOS（Apple Silicon / Intel）** 的精简 3D 图形脚手架，技术栈为 **GLFW + OpenGL 3.3 Core + Dear ImGui + GLM**。设计目标是覆盖 USTC Framework3D 中常用的“窗口 / 相机 / 网格 / GLSL”基础工作流，同时去掉 Polyscope、Vulkan、OpenUSD、slang、Python 等重型依赖，便于课程作业快速落地。
+面向 **macOS（Apple Silicon / Intel）** 的精简 3D 图形脚手架，技术栈为 **GLFW + OpenGL 3.3 Core + Dear ImGui + GLM**。设计目标是覆盖常用的“窗口 / 相机 / 网格 / GLSL”基础工作流，同时去掉 Polyscope、Vulkan、OpenUSD、slang、Python 等重型依赖，便于课程作业快速落地。
 
 ## 子模块（必做）
 

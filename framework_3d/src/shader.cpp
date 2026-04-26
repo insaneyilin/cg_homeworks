@@ -35,6 +35,7 @@ unsigned int link_program(unsigned int vs, unsigned int fs) {
   // macOS GLSL 150 does not support layout(location=...), so bind attributes here.
   glBindAttribLocation(program, 0, "a_pos");
   glBindAttribLocation(program, 1, "a_nrm");
+  glBindAttribLocation(program, 2, "a_uv");
   glLinkProgram(program);
   int ok = 0;
   glGetProgramiv(program, GL_LINK_STATUS, &ok);
