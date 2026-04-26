@@ -101,6 +101,15 @@ else()
   target_link_libraries(framework2d PUBLIC OpenGL::GL)
 endif()
 
+# Eigen3: Poisson image editing (assignment 03). Homebrew: brew install eigen
+if(APPLE)
+  list(APPEND CMAKE_PREFIX_PATH
+       "/opt/homebrew/share/eigen3/cmake"
+       "/usr/local/share/eigen3/cmake")
+endif()
+# Eigen4+ use the same CMake package name; do not pin 3.3 (Homebrew may ship 5.x).
+find_package(Eigen3 REQUIRED NO_MODULE)
+
 if(MSVC)
   target_compile_options(framework2d PRIVATE /W4)
 else()
@@ -145,3 +154,18 @@ target_include_directories(
           ${IMAGE_WARPING_02_DIR}/raster ${IMAGE_WARPING_02_DIR}/mesh
           ${IMAGE_WARPING_02_DIR}/cage ${IMAGE_WARPING_02_DIR}/opencv)
 target_link_libraries(image_warping_02 PRIVATE framework2d ${OpenCV_LIBS})
+
+set(POISSON_03_DIR ${CMAKE_CURRENT_SOURCE_DIR}/assignments/03_poisson_image_edit)
+add_executable(
+  poisson_edit_03
+  ${POISSON_03_DIR}/main.cpp
+  ${POISSON_03_DIR}/app/poisson_app.cpp
+  ${POISSON_03_DIR}/core/sampler.cpp
+  ${POISSON_03_DIR}/core/polygon_raster.cpp
+  ${POISSON_03_DIR}/core/poisson_solve.cpp
+)
+target_include_directories(
+  poisson_edit_03
+  PRIVATE ${POISSON_03_DIR} ${POISSON_03_DIR}/app ${POISSON_03_DIR}/core
+)
+target_link_libraries(poisson_edit_03 PRIVATE framework2d Eigen3::Eigen)
